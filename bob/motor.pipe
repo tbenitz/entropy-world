@@ -1,0 +1,26 @@
+# Parametric unibody. Series 0 saloon, 1 crossover, 2 coupe, 3 delivery cab. Nose toward +x.
+series = 0
+_l = [2.39,2.47,2.28,2.78][series]
+_h = [1.49,1.83,1.31,2.21][series]
+_b = [.94,1.07,.819,1.15][series]
+_r = [.342,.402,.323,.424][series]
+_f = [.74,.91,.6,1.57][series]
+_a = [-1.21,-1.91,-.86,.043][series]
+_w = [.907,.971,.976,1.013][series]
+def sq(m) = (1 if m>0 else -1)*abs(m)**.49
+def station(x,w,lo,hi) = [(x*_l,w*_w*sq(cos(i*pi/8)),_b*(lo+(hi-lo)*(.5+.5*sq(sin(i*pi/8))))) for i in range(16)]
+def ring(a,b,w,z) = [((a+b)/2+(b-a)*sq(cos(i*pi/10))/2,_w*w*sq(sin(i*pi/10)),z) for i in range(20)]
+_axle = [(x*_l,y*_w*.878,_r) for x in (-.639,.622) for y in (-1,1)]
+bodywork = loft([station(-1,.782,.38,.84),station(-.945,.95,.23,.996),station(-.66,1,.204,1.04),station(0,.996,.214,1.02),station(.61,1,.208,.972),station(.92,.953,.211,.841),station(1,.792,.33,.708)]) | cut(cyl(_r*1.16,.63,axis=y,at=_axle,segs=20)) | smooth(37) | mat(color="#8b352a",metallic=.36)
+windscreen = loft([ring(max(-.9*_l,_a-.621),_f+.72,.944,_b*.933),ring(max(-.87*_l,_a-.53),_f+.52,.917,_b*1.023),ring(_a,_f,.721,_h-.078)]) | smooth(32) | mat(color="#273744",roughness=.15)
+roofcap = loft([ring(_a-.046,_f+.026,.747,_h-.1),ring(_a+.09,_f-.13,.688,_h-.012),ring(_a+.32,_f-.34,.592,_h+.041)]) | smooth() | mat(color="#8b352a",metallic=.36)
+tires = join([cyl(_r,.236,segs=18) | bevel(rim,.033,segs=1) | rot(90,0,0) | move(x,y,z) for x,y,z in _axle]) | smooth() | mat("rubber")
+wheels = join(cyl(_r*.627,.248,axis=y,at=_axle,segs=16),cyl(_r*.253,.283,axis=y,at=_axle,segs=12),[box(.035,.273,_r*1.24,rot=(0,i*36,0),at=_axle) for i in range(5)]) | mat("aluminum")
+frame = join(box(_l*1.14,_w*1.45,.186,z0=.192),box(.099,_w*1.925,.14,at=[(x*_l,0,_r) for x in (-.639,.622)]),[box(.065,.058,_h-_b,rot=(s*19,0,0),at=((_a+_f)/2,s*_w*.849,(_h+_b)/2-.06)) for s in (-1,1)],box(.093,1.22,.19,at=(.98*_l,0,_b*.486))) | mat("rubber")
+doors = join([box(1.03,.044,_b*.515,at=(x,s*_w*.992,_b*.618)) | bevel(vertical,.014) for x in ([_f-.321] if series==3 else [-.56,.484]) for s in (-1,1)],box(.251,.22,.133,at=[(_f,y*_w*1.051,_b*1.087) for y in (-1,1)]) | bevel(vertical,.054,segs=2)) | mat(color="#8b352a")
+trim = join(box(.181,.036,.051,at=[(x,s*_w*1.028,_b*.796) for x in ([_f-.724] if series==3 else [-.91,.092]) for s in (-1,1)]),box(.061,1.42,.06,at=[(x*_l,0,.383) for x in (-1,1)]),box(.12,.441,.132,at=[(.958*_l,s*.58,_b*.694) for s in (-1,1)]) | bevel(vertical,.036)) | mat("chrome")
+brake = box(.153,.548,.15,at=[(-_l*.958,y,_b*.782) for y in (-.513,.513)]) | bevel(vertical,.048) | mat(color="#ae2315")
+seating = join([box(.57,.56,.26,at=(_f-.61,y,.74)) for y in (-.386,.386)],box(.56,.16,.64,at=[(_f-.86,y,.957) for y in (-.386,.386)]),box(.22,1.35,.26,at=(_f+.2,0,.878))) | mat("leather")
+world(physical=2,sun=(.75,-1,.8))
+camera((6,-8,2.5),(0,0,.78),fov=33)
+render(size=(540,310),spp=8)

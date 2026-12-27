@@ -1,0 +1,19 @@
+# Anatomy and equipment. The longitudinal body axis is Bob -Y in the animal meshes.
+def coat(m) = mat(m,color="#916246",roughness=.96)
+def section(y,w,h,z) = [(cos(i*pi/8)*w,y,z+h*sin(i*pi/8)) for i in range(16)]
+deerTorso = join(loft([section(.67,.067,.105,.96),section(.52,.239,.307,.99),section(.3,.258,.331,.94),section(-.05,.214,.292,.94),section(-.36,.236,.361,.932),section(-.58,.202,.294,.962),section(-.67,.12,.212,1.04)]),tube([(0,-.429,1.03),(0,-.59,1.254),(0,-.74,1.49)],[.228,.162,.104],segs=12)) | smooth() | coat()
+deerHead = loft([section(.19,.067,.068,.055),section(.11,.128,.152,.038),section(-.04,.149,.162,0),section(-.199,.111,.096,-.059),section(-.344,.071,.068,-.108),section(-.376,.052,.048,-.117)]) | smooth() | coat()
+deerEars = join([loft([section(.005,.042,.021,.0),section(.048,.068,.044,.11),section(.091,.008,.006,.236)]) | rot(-12,side*33,side*24) | move(side*.081,.064,.092) for side in (-1,1)]) | smooth() | coat()
+deerEyes = join(sphere(.024,at=[(x,-.086,.036) for x in (-.144,.144)],segs=8),sphere(.055,segs=8) | scale(1.21,.65,.78) | move(0,-.361,-.094)) | mat("rubber")
+antlers = join([tube([(s*.07,.02,.103),(s*.158,.05,.32),(s*.257,.071,.42),(s*.303,.122,.58),(s*.289,.172,.72)],[.026,.021,.016,.012,.004],segs=6) for s in (-1,1)],[tube([(s*.151,.052,.311),(s*.189,-.162,.457)],[.018,.003],segs=6) for s in (-1,1)],[tube([(s*.268,.069,.459),(s*.287,-.102,.617)],[.015,.003],segs=6) for s in (-1,1)]) | mat("wood")
+leg = tube([(0,0,.921),(0,-.054,.64),(0,.043,.38),(0,-.005,.11),(0,-.053,.037)],[.096,.065,.041,.028,.047],segs=8) | coat()
+tail = tube([(0,.503,1.047),(0,.773,.908),(0,.863,.73)],[.064,.088,.038],segs=7) | mat("fabric")
+# Trail motorcycle, wheelbase 1.49 m
+bikeRubber = join([torus(.278,.073,segs=20) | rot(90,0,0) | move(x,0,.351) for x in (-.74,.75)]) | mat("rubber")
+bikeFrame = join([tube([(-.74,side*.09,.36),(-.18,side*.14,.38),(.31,side*.11,.83),(.61,side*.096,.97),(.75,side*.096,.35)],.028,segs=8) for side in (-1,1)],tube([(-.78,0,.83),(-.35,0,.721),(.49,0,.845)],.042,segs=8),cyl(.197,.356,axis=y,at=(0,0,.5),segs=12),[cyl(.192,.065,axis=y,at=(x,0,.351),segs=13) for x in (-.74,.75)],tube([(.481,0,.87),(.413,0,1.069),(.379,-.35,1.134)],.023,segs=8),tube([(.481,0,.87),(.413,0,1.069),(.379,.35,1.134)],.023,segs=8),cyl(.083,.77,axis=x,at=(-.43,-.211,.327),segs=10)) | mat("chrome")
+bikeTank = join(box(.51,.349,.29,at=(.17,0,.796)) | bevel(all,.112,segs=3),box(.68,.313,.117,at=(-.407,0,.79)) | bevel(vertical,.103,segs=3),box(.227,.307,.217,at=(.564,0,.91)) | bevel(all,.076,segs=2)) | mat(color="#883427")
+tractorTires = join(cyl(.862,.47,axis=y,at=[(-.886,y,.862) for y in (-.916,.916)],segs=20),cyl(.491,.282,axis=y,at=[(1.16,y,.491) for y in (-.922,.922)],segs=16)) | mat("rubber")
+tractorHubs = join(cyl(.5,.506,axis=y,at=[(-.886,y,.862) for y in (-.916,.916)],segs=16),cyl(.271,.31,axis=y,at=[(1.16,y,.491) for y in (-.922,.922)],segs=14)) | mat(color="#e1b841")
+tractorCab = box(1.482,1.476,1.253,at=(-.678,0,2.016)) | bevel(vertical,.075) | mat("glass")
+tractorBody = join(box(3.25,1.42,.73,at=(0,0,.914)) | bevel(all,.11),box(1.71,1.33,.77,at=(.89,0,1.255)) | bevel(vertical,.176,segs=3),box(1.711,1.668,.142,at=(-.678,0,2.713)),box(.088,.09,1.407,at=[(x,y,1.95) for x in (-1.378,.043) for y in (-.716,.716)]),box(1.714,.62,.152,at=[(-.88,y,1.79) for y in (-.992,.992)]),cyl(.061,1.17,at=(.613,.48,1.93),segs=9)) | mat(color="#56743b")
+bucket = join([tube([(-.26,s*.891,1.563),(1.476,s*.842,1.299),(2.081,s*.87,.472)],.094,segs=7) for s in (-1,1)],box(1.01,2.36,.139,at=(2.482,0,.169)),box(.143,2.36,.821,rot=(0,-14,0),at=(2.034,0,.524)),box(.899,.133,.623,at=[(2.385,y,.42) for y in (-1.133,1.133)])) | mat(color="#de9428")

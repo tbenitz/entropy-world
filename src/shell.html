@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111b1e">
+<title>ENTROPY — A World Without Us</title>
+<style>/*styles*/</style>
+</head>
+<body>
+<main aria-label="Alder City simulation" id="world"></main>
+<div id="veil"></div>
+<header class="hud">
+ <div id="brand"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="21"/><ellipse cx="24" cy="24" rx="13.4" ry="21" transform="rotate(38 24 24)"/><ellipse cx="24" cy="24" rx="6.4" ry="21" transform="rotate(38 24 24)"/><path d="M4 19q16-7 36 14M8 11q15-3 36 13M4 27q15-3 29 14"/></svg><div>ENTROPY<small>A WORLD WITHOUT US</small></div></div>
+ <button id="place" class="glass" title="Locations and bookmarks (L)"><i data-i="pin"></i><span>Grand Avenue</span><i data-i="down"></i></button>
+ <div class="tools">
+  <button id="camera" class="glass" title="Camera modes (C)"><i data-i="drone"></i><span>Drone</span><i data-i="down"></i></button>
+  <div class="glass strip"><button id="sound" title="Ambient audio (M)"><i data-i="mute"></i></button><button id="compare" title="Compare two dates (B)"><i data-i="compare"></i></button><button id="photo" title="Save a photograph (P)"><i data-i="photo"></i></button><button id="settings" title="Settings and saved worlds"><i data-i="settings"></i></button><button id="full" title="Fullscreen (F)"><i data-i="full"></i></button></div>
+ </div>
+</header>
+<div id="compareHud" hidden><div id="divider"><button title="Drag to reveal"><i data-i="split"></i></button></div><span id="stampA"></span><span id="stampB"></span><button id="endCompare" class="glass">Exit comparison</button></div>
+<div id="toast" role="status"></div>
+<div id="info" class="hud"><span id="hint"></span><button id="help" title="Controls and shortcuts (?)">?</button></div>
+<footer class="hud glass">
+ <div class="control">
+  <div id="date"><span id="year">Day 0</span><small id="state">Origin</small></div>
+  <div id="playback"><button id="reverse" title="Reverse journey (R)"><i data-i="reverse"></i></button><button id="play" title="Play or pause (Space)"><i data-i="play"></i></button><button id="stop" title="Stop here (X)"><i data-i="stop"></i></button><button id="speed" title="Playback rate">1×</button></div>
+  <div class="target"><button id="destination"><small>Destination</small><b><span>Year 200</span><i data-i="down"></i></b></button><button id="duration"><small>Duration</small><b><span>30 sec</span><i data-i="down"></i></b></button><button id="travel"><span id="travelTitle">Travel</span> <i data-i="arrow"></i></button></div>
+ </div>
+ <div id="ruler"><div id="ticks"></div><div id="base"><div id="fill"></div><b id="point"></b><em id="diamond"></em></div>
+ <input type="range" id="scrub" aria-label="Drag through time" min="0" max="10000" value="0"><div id="labels"></div></div>
+</footer>
+<aside id="panel" class="glass" hidden><div id="phead"><h2></h2><button id="close" title="Close (Esc)"><i data-i="x"></i></button></div><div id="tabs"></div><section id="body"></section></aside>
+<div id="loading"><div>ENTROPY</div><progress></progress><span>Assembling Alder City</span></div>
+<noscript>Please enable JavaScript to run the simulation.</noscript>
+<script>/*application*/</script></body></html>
